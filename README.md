@@ -42,8 +42,8 @@ for the carrier administration and traversal functionality.
 Stopping manually or encountering an error does not count as successful route completion and does not trigger a completion action.
 
 Changing this fork's backend to a onefile executable introduced a Stop regression: the Python child process
-could survive after the launcher was stopped. This release includes a fix for that regression, which still needs
-broader in-game testing; it is not presented as an upstream CATS defect or a new feature.
+could survive after the launcher was stopped. This release includes a fix for that regression. Stop and cooldown
+recovery have appeared to work in user testing; this is not presented as an upstream defect or a new feature.
 
 ### Configuration compatibility and testing status
 
@@ -86,7 +86,8 @@ from before and after extraction. Increased non-tritium inventory blocks subsequ
 tritium alone is treated as supporting evidence, not proof of the transfer's source.
 If it observes non-tritium cargo, it skips subsequent warehouse extractions for the current run and continues
 attempting the fuel-depot sequence. This check happens **after** the transfer: it cannot prevent or undo the
-first incorrect transfer, and the depot-only sequence is not verified with mixed ship cargo.
+first incorrect transfer. In a user test with mixed ship cargo, the guard stopped subsequent warehouse
+extraction and continued the depot refuelling sequence.
 
 In Options, `If warehouse transfer cannot be identified` selects whether to stop further warehouse extraction
 for this run (default) or ignore the missing evidence and continue. Ignoring uncertainty can cause repeated
@@ -105,8 +106,9 @@ completion actions. It does not request computer sleep; Windows or input may wak
 Internal displays use Windows WMI brightness methods; external displays require working DDC/CI. Some displays,
 drivers and docks do not support these controls. Unsupported displays are reported and remain unchanged. Hardware
 brightness restoration is best effort; forced process termination, power loss, changed monitor topology, driver
-errors or unresponsive displays can leave brightness changed and require manual restoration. These features have
-not yet been verified on real hardware.
+errors or unresponsive displays can leave brightness changed and require manual restoration. Dimming and
+restoration have been tested on real hardware, but not all connected displays support brightness control.
+Display power-off is a separate option.
 
 ---
 
