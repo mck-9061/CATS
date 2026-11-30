@@ -90,8 +90,8 @@ first incorrect transfer, and the depot-only sequence is not verified with mixed
 
 In Options, `If warehouse transfer cannot be identified` selects whether to stop further warehouse extraction
 for this run (default) or ignore the missing evidence and continue. Ignoring uncertainty can cause repeated
-incorrect transfers. Restarting the task resets the guard. The updated guard has only been tested with synthetic
-events, not in game. Do not manually transfer cargo during the automatic sequence:
+incorrect transfers. Restarting the task resets the guard. The guard has also been tested in game; this does
+not establish that every carrier mode or cargo configuration is covered. Do not manually transfer cargo during the automatic sequence:
 events cannot be reliably attributed to a particular source or UI action.
 
 ### Experimental display controls
