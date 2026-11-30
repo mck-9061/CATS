@@ -588,6 +588,13 @@ def open_game():
     game_ready = True
 
 
+def estimate_arrival(departure_time, remaining_jumps):
+    """Estimate final arrival, excluding cooldown after the final jump."""
+    if remaining_jumps < 1:
+        raise ValueError("At least one remaining jump is required")
+    return departure_time + datetime.timedelta(seconds=60 + (remaining_jumps - 1) * 1320)
+
+
 def main_loop():
     global lineNo
     global tritium_slot
@@ -670,17 +677,7 @@ def main_loop():
     a1 = route_list
     a = []
 
-    delta = datetime.timedelta()
-    currentTime = datetime.datetime.fromtimestamp(time.mktime(time.localtime()), tzlocal.get_localzone())
-    for i in a1:
-        if (not i == "") and (not i == "\n"):
-            a.append(i)
-        else:
-            continue
-        if a1.index(i) < lineNo: continue
-        delta = delta + datetime.timedelta(seconds=1320)
-    arrivalTime = currentTime + delta
-    arrivalTime_discord = f"<t:{arrivalTime.timestamp():.0f}:f> (<t:{arrivalTime.timestamp():.0f}:R>)"
+    a = list(a1)
 
     doneFirst = False
     refuel_thread = None
@@ -708,6 +705,9 @@ def main_loop():
         print("Beginning navigation.")
         print("Please do not change windows until navigation is complete.")
 
+        remaining_jumps = len(a) - i
+        now = datetime.datetime.now(tzlocal.get_localzone())
+        arrivalTime = estimate_arrival(now + datetime.timedelta(seconds=960), remaining_jumps)
         print("ETA: " + arrivalTime.strftime("%A, %I:%M%p (UTC%z)"))
 
         try:
@@ -743,12 +743,9 @@ def main_loop():
 
             totalTime = timeToJump - 6
 
-            if totalTime > 900:
-                arrivalTime = arrivalTime + datetime.timedelta(seconds=totalTime - 900)
-                print(arrivalTime.strftime("%A, %I:%M%p (UTC%z)"))
-                # Arrival time (in seconds since the Epoch) with this format will result in a dynamic timestamp + countdown in Discord
-                # Result will look like "{month} {day}, {year} {hour}:{minute} {AM/PM} (in {time} minutes)"
-                arrivalTime_discord = f"<t:{arrivalTime.timestamp():.0f}:f> (<t:{arrivalTime.timestamp():.0f}:R>)"
+            arrivalTime = estimate_arrival(departing_time.astimezone(tzlocal.get_localzone()), remaining_jumps)
+            print("ETA: " + arrivalTime.strftime("%A, %I:%M%p (UTC%z)"), flush=True)
+            arrivalTime_discord = f"<t:{arrivalTime.timestamp():.0f}:f> (<t:{arrivalTime.timestamp():.0f}:R>)"
 
             if doneFirst:
                 previous_system = a[i - 1]
