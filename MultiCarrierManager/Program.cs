@@ -23,6 +23,7 @@ namespace MultiCarrierManager
         [STAThread]
         static void Main()
         {
+            Directory.SetCurrentDirectory(AppDomain.CurrentDomain.BaseDirectory);
             AppDomain.CurrentDomain.UnhandledException += new UnhandledExceptionEventHandler(ErrorPopupHandler);
             Application.ThreadException += new System.Threading.ThreadExceptionEventHandler(ErrorPopupHandler);
             settings = new SettingsManager("settings/settings.ini");
@@ -46,7 +47,7 @@ namespace MultiCarrierManager
                 List<String> allowedReleases = new List<string>();
                 allowedReleases.Add("3.2.0");
                 allowedReleases.Add("3.2.1");
-                logger.Log("Version: 3.2.1");
+                logger.Log("Version: 3.2.3");
 
                 if (!allowedReleases.Contains(tag))
                 {

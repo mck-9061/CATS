@@ -32,6 +32,11 @@ namespace MultiCarrierManager
             
             Program.settings.SetRefuelMode(comboBox1.SelectedIndex);
 
+            Program.settings.SetCompletionAction(new[] { "keep-open", "close-apps", "shutdown" }[completionAction.SelectedIndex]);
+            Program.settings.SetUnknownTransferPolicy(unknownTransferAction.SelectedIndex == 0 ? "stop" : "ignore");
+            Program.settings.SetDimDuringJump(dimDuringJump.Checked);
+            Program.settings.SetScreenOffOnClose(screenOffOnClose.Checked);
+
             Close();
         }
 
@@ -45,6 +50,11 @@ namespace MultiCarrierManager
             checkBox1.Checked = Program.settings.PowerSaving;
             
             comboBox1.SelectedIndex = Program.settings.RefuelMode;
+
+            completionAction.SelectedIndex = Array.IndexOf(new[] { "keep-open", "close-apps", "shutdown" }, Program.settings.CompletionAction);
+            unknownTransferAction.SelectedIndex = Program.settings.UnknownTransferPolicy == "ignore" ? 1 : 0;
+            dimDuringJump.Checked = Program.settings.DimDuringJump;
+            screenOffOnClose.Checked = Program.settings.ScreenOffOnClose;
         }
     }
 }
